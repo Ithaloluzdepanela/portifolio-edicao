@@ -1048,3 +1048,33 @@ p { text-wrap: pretty; }
 @media (min-width: 768px) { .partner-title { font-size: 72px; } }
 @media (min-width: 1280px) { .partner-title { font-size: 96px; } }
 .partner-text { max-width: 640px; font-size: 18px; line-height: 28px; color: rgba(245, 242, 234, 0.72); }
+
+/* ── Projeto complementar (Tiago Lemos) ─────────── */
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-100) var(--s-300);
+  margin-bottom: var(--s-500);
+}
+.tl-client {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) { .tl-client { font-size: 72px; } }
+.tl-head .btn-link { margin-left: auto; }
+
+.tl-grid {
+  display: grid;
+  gap: var(--s-600);
+  margin-bottom: var(--s-900);
+}
+@media (min-width: 900px) {
+  .tl-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-300); }
+  .tl-case:nth-child(2) { margin-top: var(--s-600); }
+}
+.tl-case .case-id { margin-top: var(--s-200); padding-top: var(--s-200); border-top: 1px solid var(--line); }
+.tl-title { margin-top: var(--s-75); font-size: 18px; line-height: 28px; font-weight: 600; text-wrap: balance; }
+@media (max-width: 420px) { .tl-client { font-size: 48px; } }
