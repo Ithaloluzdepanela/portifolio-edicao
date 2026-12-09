@@ -180,9 +180,6 @@ p { text-wrap: pretty; }
 .btn:hover .arrow { transform: translateX(4px); }
 
 .btn .icon { width: 24px; height: 24px; }
-.btn .ico-mail { display: none; }
-html:lang(en) .btn .ico-wa { display: none; }
-html:lang(en) .btn .ico-mail { display: block; }
 
 .btn-lg { padding: var(--s-300) var(--s-400); font-size: 18px; line-height: 28px; }
 
@@ -839,25 +836,6 @@ html:lang(en) .btn .ico-mail { display: block; }
   color: rgba(9, 9, 9, 0.7);
 }
 
-.principles {
-  margin-top: var(--s-600);
-  border-top: 1px solid var(--line-dark);
-}
-.principles li {
-  display: flex;
-  gap: var(--s-300);
-  padding: var(--s-300) 0;
-  border-bottom: 1px solid var(--line-dark);
-}
-.principles .p-num { color: var(--gray); padding-top: var(--s-75); }
-.principles h3 {
-  font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 36px;
-  text-transform: uppercase;
-}
-.principles p { color: rgba(9, 9, 9, 0.7); }
-
 /* ── Contato ────────────────────────────────────── */
 .contact {
   padding: 160px 0;
@@ -967,3 +945,106 @@ html:lang(en) .btn .ico-mail { display: block; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .frame-meta span:nth-child(2) { display: none; }
 }
+
+/* ── Hierarquia de projetos: cliente, grupos ───── */
+.case-client {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-300);
+  margin-bottom: var(--s-500);
+}
+.group-label .label { white-space: nowrap; }
+
+/* ── Resultados: nota de contexto ───────────────── */
+.prints-note {
+  margin-top: var(--s-200);
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gray);
+}
+
+/* ── Depoimentos ───────────────────────────────── */
+.quotes {
+  display: grid;
+  gap: var(--s-600);
+  justify-items: center;
+}
+@media (min-width: 768px) {
+  .quotes { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: var(--s-700); align-items: start; }
+}
+
+.testimonial-video.chat { background: var(--black-2); }
+.testimonial-video.chat img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Manifesto: texto de apoio ─────────────────── */
+.tagline-body {
+  max-width: 640px;
+  margin-top: var(--s-500);
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(245, 242, 234, 0.72);
+}
+
+/* ── Especialidades ────────────────────────────── */
+.specs {
+  display: grid;
+  gap: var(--s-300);
+}
+@media (min-width: 768px) { .specs { grid-template-columns: 1fr 1fr; } }
+
+.spec {
+  padding: var(--s-400);
+  border: 1px solid var(--line);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 300ms var(--ease), transform 500ms var(--ease);
+}
+.spec:hover { border-color: var(--yellow); transform: translateY(-4px); }
+
+.spec-num { font-family: var(--font-display); font-size: 30px; line-height: 36px; color: var(--yellow); }
+.spec-title {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+@media (min-width: 1280px) { .spec-title { font-size: 72px; } }
+.spec-text { margin-top: var(--s-100); font-size: 18px; line-height: 28px; color: rgba(245, 242, 234, 0.72); }
+
+/* ── Sobre: título em frase ────────────────────── */
+.about-title {
+  margin: var(--s-200) 0 var(--s-400);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) { .about-title { font-size: 60px; } }
+@media (min-width: 1280px) { .about-title { font-size: 72px; } }
+
+/* ── Parceria ──────────────────────────────────── */
+.partner-head {
+  max-width: 880px;
+  margin-bottom: var(--s-800);
+}
+.partner-title {
+  margin: var(--s-200) 0 var(--s-300);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) { .partner-title { font-size: 72px; } }
+@media (min-width: 1280px) { .partner-title { font-size: 96px; } }
+.partner-text { max-width: 640px; font-size: 18px; line-height: 28px; color: rgba(245, 242, 234, 0.72); }
