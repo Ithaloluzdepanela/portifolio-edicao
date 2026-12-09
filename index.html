@@ -2,357 +2,412 @@
 <html lang="pt-BR">
 
 <head>
-  <link rel="icon" href="imgs/logo-santana-tranp.png" type="image/x-icon">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title data-i18n="meta.title">SANTANA — Conteúdo com direção. Edição com propósito.</title>
   <meta name="description" data-i18n="meta.description"
-    content="Santana Editor — Edição com Foco. Editor de vídeo especializado em YouTube e Reels com estilo dinâmico e acelerado.">
-  <title data-i18n="meta.title">Santana Editor — Edição com Foco</title>
-  <link rel="stylesheet" href="style.css">
+    content="SANTANA — direção criativa, edição de vídeo e estratégia de conteúdo para YouTube, Reels e Shorts. Edição pensada em retenção e resultado.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SANTANA — Conteúdo com direção. Edição com propósito.">
+  <meta property="og:description" content="Direção criativa, edição de vídeo e estratégia de conteúdo para YouTube, Reels e Shorts.">
+  <meta property="og:image" content="imgs/logo-santana-tranp.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="imgs/logo-santana-tranp.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- =============================================
-       CURSOR CUSTOMIZADO — Alvo com Raios Solares
-  ============================================== -->
-  <div id="cursor">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+  <!-- Textura de filme (global, discreta) -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Cursor: mira de foco -->
+  <div id="cursor" aria-hidden="true">
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" overflow="visible">
-      <!-- 4 Raios Diagonais (visíveis apenas no modo sol/hover) -->
-      <line class="ray r-ne" x1="62" y1="38" x2="84" y2="16" />
-      <line class="ray r-se" x1="62" y1="62" x2="84" y2="84" />
-      <line class="ray r-sw" x1="38" y1="62" x2="16" y2="84" />
-      <line class="ray r-nw" x1="38" y1="38" x2="16" y2="16" />
-      <!-- Mira: círculo externo -->
-      <circle class="target-ring" cx="50" cy="50" r="16" fill="none" stroke="#ffdd00" stroke-width="2" />
-      <!-- Crosshair — sempre visível (N, S, L, O) -->
-      <line class="cross" x1="50" y1="3" x2="50" y2="33" />
-      <line class="cross" x1="50" y1="67" x2="50" y2="97" />
-      <line class="cross" x1="3" y1="50" x2="33" y2="50" />
-      <line class="cross" x1="67" y1="50" x2="97" y2="50" />
-      <!-- Ponto central -->
-      <circle cx="50" cy="50" r="3" fill="#ffdd00" />
+      <circle class="target-ring" cx="50" cy="50" r="16" />
+      <line class="cross" x1="50" y1="6" x2="50" y2="30" />
+      <line class="cross" x1="50" y1="70" x2="50" y2="94" />
+      <line class="cross" x1="6" y1="50" x2="30" y2="50" />
+      <line class="cross" x1="70" y1="50" x2="94" y2="50" />
+      <circle class="dot" cx="50" cy="50" r="3" />
     </svg>
   </div>
 
   <!-- =============================================
-       NAVBAR
+       NAVEGAÇÃO
   ============================================== -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-white">SANTANA</span>
-        <span class="logo-yellow">EDITOR</span>
-      </a>
+  <header class="nav-shell">
+    <nav id="navbar" aria-label="Principal">
+      <a href="#hero" class="nav-logo" aria-label="SANTANA, início">SANTANA<span class="logo-dot">.</span></a>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#projetos" data-i18n="nav.work">Projetos</a></li>
+        <li><a href="#resultados" data-i18n="nav.results">Resultados</a></li>
         <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-        <li><a href="#portfolio" data-i18n="nav.portfolio">Portfólio</a></li>
-        <li><a href="#depoimentos" data-i18n="nav.results">Resultados</a></li>
-        <li><a href="#contato" class="nav-cta" data-i18n="nav.contact">Contato</a></li>
-        <li class="lang-switch-wrap">
-          <button class="lang-switch" id="langSwitch" type="button" aria-label="Toggle language">
-            <span class="lang-opt" data-lang="pt">PT</span>
-            <span class="lang-sep">/</span>
-            <span class="lang-opt" data-lang="en">EN</span>
-          </button>
-        </li>
+        <li class="nav-cta-item"><a href="#contato" class="nav-cta" data-i18n="nav.contact">Contato</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" data-i18n-attr="aria-label:nav.openMenu" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Mudar idioma / Change language">
+        <span class="lang-opt" data-lang="pt">PT</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
       </button>
-    </div>
-  </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false"
+        data-i18n-attr="aria-label:nav.openMenu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
 
-  <!-- =============================================
-       HERO
-  ============================================== -->
-  <section id="hero">
-    <div class="hero-bg">
-      <div class="grain-overlay"></div>
-      <div class="hero-diagonal-line"></div>
-      <div class="hero-glow"></div>
-    </div>
-    <div class="hero-content">
-      <span class="hero-badge" data-i18n="hero.badge">✦ Editor de Vídeo Profissional</span>
-      <h1 class="hero-title">
-        <span class="ht-white" data-i18n="hero.title1">EDIÇÃO</span>
-        <span class="ht-yellow" data-i18n="hero.title2">COM FOCO</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero.sub">YouTube · Reels · Shorts · Conteúdo que para o scroll</p>
-      <div class="hero-actions">
-        <a href="#portfolio" class="btn-primary" data-i18n="hero.btnPortfolio">Ver Portfólio</a>
-        <a href="#contato" class="btn-ghost" data-i18n="hero.btnContact">Falar Comigo</a>
-      </div>
-    </div>
-    <div class="hero-video-wrap">
-      <span class="video-label" data-i18n="hero.videoLabel">▶ Trabalho em destaque — vídeo mais visto do canal em 3 dias</span>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/OAoU2zoSMxk" title="Trabalho em destaque — Santana Editor"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen loading="lazy">
-        </iframe>
-      </div>
-    </div>
-  </section>
+  <main id="main">
 
-  <!-- =============================================
-       SOBRE
-  ============================================== -->
-  <section id="sobre" class="section section-alt">
-    <div class="container">
-      <div class="sobre-grid">
-        <div class="sobre-text reveal">
-          <span class="section-tag" data-i18n="about.tag">Quem sou eu</span>
-          <h2 class="section-title" data-i18n-html="about.title">CRIANDO<br><span class="text-yellow">IMPACTO</span><br>VISUAL</h2>
-          <p data-i18n-html="about.p1">Meu nome é Santana, edito vídeos a 5 anos, e procuro sempre te trazer foco total no que realmente importa:
-            <strong>Retenção e conversão — atenção é moeda.</strong>
+    <!-- =============================================
+         HERO
+    ============================================== -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+
+        <div class="hero-copy">
+          <p class="eyebrow mono">
+            <span class="rec" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Direção criativa · Edição de vídeo · Estratégia de conteúdo</span>
           </p>
-          <p data-i18n-html="about.p2">Cada corte, cada transição, cada efeito é pensado com foco em <strong>retenção e resultado</strong>.</p>
+
+          <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">
+            Seu conteúdo<br>já tem a mensagem.<br><span class="hl">Eu faço ela chegar.</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.sub">
+            Edição para YouTube, Reels e Shorts pensada em retenção: cada corte com um motivo para existir.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/5538998707769?text=Gostaria%20de%20fazer%20um%20or%C3%A7amento!" target="_blank"
+              rel="noopener" class="btn btn-primary" data-i18n-href="cta.primaryHref">
+              <span data-i18n="hero.cta">Pedir orçamento no WhatsApp</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#projetos" class="btn-link" data-i18n="hero.secondary" data-i18n-href="cta.secondaryHref">Ver projetos</a>
+          </div>
+
+          <ul class="hero-proof mono" aria-label="Números">
+            <li><strong>+200</strong> <span data-i18n="proof.videos">vídeos editados</span></li>
+            <li><strong>2M+</strong> <span data-i18n="proof.views">visualizações</span></li>
+            <li><strong>5</strong> <span data-i18n="proof.years">anos</span></li>
+          </ul>
         </div>
-        <div class="metrics reveal">
-          <div class="metric-card">
-            <span class="metric-num">+200</span>
-            <span class="metric-label" data-i18n="about.m1">Vídeos Editados</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-num">1M+</span>
-            <span class="metric-label" data-i18n="about.m2">Visualizações Geradas</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-num">5 </span>
-            <span class="metric-label" data-i18n="about.m3">Anos de Experiência</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-num">100%</span>
-            <span class="metric-label" data-i18n="about.m4">Foco no Resultado</span>
-          </div>
-        </div>
+
+        <figure class="hero-photo frame">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <img class="photo-img" src="imgs/santana-hero.jpg" width="960" height="1280"
+            data-i18n-attr="alt:photo.heroAlt" alt="Retrato do Santana com luz lateral e fundo escuro" fetchpriority="high">
+          <figcaption class="frame-meta mono">
+            <span>SANTANA</span>
+            <span>FRAME 001</span>
+            <span class="tc" id="timecode">00:00:00:00</span>
+          </figcaption>
+        </figure>
+
       </div>
-    </div>
-  </section>
 
-  <!-- =============================================
-       PORTFÓLIO
-  ============================================== -->
-  <section id="portfolio" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag" data-i18n="portfolio.tag">Trabalhos</span>
-        <h2 class="section-title" data-i18n="portfolio.title">PORTFÓLIO</h2>
-        <div class="title-line"></div>
-      </div>
-      <div class="filter-wrap reveal">
-        <button class="filter-btn active" data-filter="all" data-i18n="portfolio.filterAll">Todos</button>
-        <button class="filter-btn" data-filter="youtube">YouTube</button>
-        <button class="filter-btn" data-filter="reels">Reels</button>
-      </div>
-      <div class="portfolio-grid" id="portfolioGrid">
+    </section>
 
-        <!-- ── YouTube 1 — Mais visto ── -->
-        <div class="p-card" data-category="youtube">
-          <span class="p-badge badge-yt">YouTube</span>
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/OAoU2zoSMxk" title="Vídeo mais visto do canal"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen loading="lazy">
-            </iframe>
-          </div>
-          <div class="p-info">
-            <span class="p-tag" data-i18n="portfolio.tagYt1">Vídeo mais visto em 3 dias</span>
-          </div>
+    <!-- =============================================
+         PROJETOS — cada trabalho com apresentação própria
+         Para adicionar o nome do cliente num case, preencha o <p class="case-client">.
+    ============================================== -->
+    <section id="projetos" class="section" aria-labelledby="work-title">
+      <div class="container">
+
+        <div class="work-meta mono reveal">
+          <span><span class="section-index">01</span>&nbsp;&nbsp;Selected works</span>
+          <span data-i18n="work.count">06 trabalhos · YouTube e Reels</span>
         </div>
 
-        <!-- ── YouTube 2 — 3° mais visto ── -->
-        <div class="p-card" data-category="youtube">
-          <span class="p-badge badge-yt">YouTube</span>
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/DlbzayA-q8w" title="3° vídeo mais visto do canal"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen loading="lazy">
-            </iframe>
-          </div>
-          <div class="p-info">
-            <span class="p-tag" data-i18n="portfolio.tagYt2">3° Vídeo mais visto do canal</span>
-          </div>
-        </div>
+        <header class="work-head reveal">
+          <h2 id="work-title" class="section-title" data-i18n-html="work.title">Trabalhos que<br>falam por si.</h2>
+          <p class="section-lead" data-i18n="work.lead">Vídeos longos e curtos. Cada um com um objetivo diferente, todos com o mesmo critério.</p>
+        </header>
 
-        <!-- ── YouTube 3 — Placeholder ── -->
-        <!-- Para adicionar: troque "ID_DO_VIDEO" pelo ID real do YouTube -->
-        <div class="p-card" data-category="youtube">
-          <span class="p-badge badge-yt">YouTube</span>
-          <div class="video-wrap placeholder-wrap">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/gZ8_CH_TXJ0?si=xJh_iCJdG_aynxXG"
-              title="YouTube video player" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <div class="ph-inner">
-              <span class="ph-icon">▶</span>
-              <p>Adicione o ID do vídeo em <code>index.html</code></p>
-              <!-- Troque o src abaixo: src="https://www.youtube.com/embed/ID_DO_VIDEO" -->
+        <!-- CASE 001: vídeo grande + coluna de dados -->
+        <article class="case case-a reveal">
+          <div class="case-media frame">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/OAoU2zoSMxk" title="Case 001: vídeo mais visto do canal"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
             </div>
           </div>
-          <div class="p-info"><span class="p-tag" data-i18n="portfolio.tagYt3">Vídeo recente</span></div>
-        </div>
-
-        <!-- ── Reels 1 — Placeholder ── -->
-        <!-- Para adicionar: descomente o blockquote e cole o link do Reel -->
-        <div class="p-card" data-category="reels">
-          <span class="p-badge badge-reel">Reels</span>
-          <div class="reel-wrap">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV6hNa_ETGd/"
-              data-instgrm-version="14">
-            </blockquote>
+          <div class="case-info">
+            <p class="case-id mono">Case 001</p>
+            <p class="case-kind mono" data-i18n="work.kindYt">Edição de conteúdo · YouTube</p>
+            <p class="case-num">3<span class="case-unit" data-i18n="work.c1unit">dias</span></p>
+            <h3 class="case-title" data-i18n="work.c1">Para virar o vídeo mais visto do canal.</h3>
           </div>
-          <div class="p-info"><span class="p-tag" data-i18n="portfolio.reelTag">Instagram Reel</span></div>
-        </div>
+        </article>
 
-        <!-- ── Reels 2 — Placeholder ── -->
-        <div class="p-card" data-category="reels">
-          <span class="p-badge badge-reel">Reels</span>
-          <div class="reel-wrap placeholder-wrap">
-            <div class="ph-inner">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWURbRaCAas/"
-                data-instgrm-version="14">
-              </blockquote>
+        <!-- CASE 002: espelhado, dados à esquerda -->
+        <article class="case case-b reveal">
+          <div class="case-info">
+            <p class="case-id mono">Case 002</p>
+            <p class="case-kind mono" data-i18n="work.kindYt">Edição de conteúdo · YouTube</p>
+            <p class="case-num">3<span class="case-sup">º</span></p>
+            <h3 class="case-title" data-i18n="work.c2">Vídeo mais visto do canal.</h3>
+          </div>
+          <div class="case-media frame">
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/DlbzayA-q8w" title="Case 002: 3º vídeo mais visto do canal"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
             </div>
           </div>
-          <div class="p-info"><span class="p-tag" data-i18n="portfolio.reelTag">Instagram Reel</span></div>
-        </div>
+        </article>
 
-        <div class="p-card" data-category="reels">
-          <span class="p-badge badge-reel">Reels</span>
-          <div class="reel-wrap placeholder-wrap">
-            <div class="ph-inner">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWAi3KSkX6s/"
-                data-instgrm-version="14">
-              </blockquote>
+        <!-- CASE 003: largura total, legenda mínima -->
+        <article class="case case-c reveal">
+          <div class="case-media frame">
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/gZ8_CH_TXJ0" title="Case 003: vídeo recente"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
             </div>
           </div>
-          <div class="p-info"><span class="p-tag" data-i18n="portfolio.reelTag">Instagram Reel</span></div>
+          <div class="case-caption">
+            <p class="case-id mono">Case 003</p>
+            <p class="case-kind mono" data-i18n="work.kindYt">Edição de conteúdo · YouTube</p>
+            <h3 class="case-title" data-i18n="work.c3">Trabalho recente.</h3>
+          </div>
+        </article>
+
+        <!-- FORMATO CURTO: composição de três -->
+        <div class="shorts">
+          <header class="shorts-intro reveal">
+            <p class="case-id mono">Case 004 — 006</p>
+            <h3 class="shorts-title" data-i18n-html="work.shortsTitle">Formato<br>curto.</h3>
+            <p class="section-lead" data-i18n="work.shortsLead">Reels e Shorts: o gancho nos primeiros segundos e ritmo até o último frame.</p>
+          </header>
+
+          <div class="reels-row">
+            <article class="reel reveal">
+              <div class="reel-wrap">
+                <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV6hNa_ETGd/"
+                  data-instgrm-version="14"></blockquote>
+              </div>
+              <p class="reel-cap mono"><span>004</span><span>Instagram Reel</span></p>
+            </article>
+            <article class="reel reveal">
+              <div class="reel-wrap">
+                <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWURbRaCAas/"
+                  data-instgrm-version="14"></blockquote>
+              </div>
+              <p class="reel-cap mono"><span>005</span><span>Instagram Reel</span></p>
+            </article>
+            <article class="reel reveal">
+              <div class="reel-wrap">
+                <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWAi3KSkX6s/"
+                  data-instgrm-version="14"></blockquote>
+              </div>
+              <p class="reel-cap mono"><span>006</span><span>Instagram Reel</span></p>
+            </article>
+          </div>
         </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- =============================================
+         TAGLINE (revelação palavra por palavra)
+    ============================================== -->
+    <section class="tagline" aria-label="Manifesto">
+      <div class="container">
+        <p class="tagline-text" id="taglineText" data-i18n-html="tagline.text">
+          Conteúdo com direção.<br><span class="hl">Edição com propósito.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =============================================
+         RESULTADOS
+    ============================================== -->
+    <section id="resultados" class="section" aria-labelledby="results-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <span class="section-index mono">02</span>
+          <h2 id="results-title" class="section-title" data-i18n="results.title">Resultados</h2>
+          <p class="section-lead" data-i18n="results.lead">Atenção é moeda. Estes são os números de quem confiou o corte a mim.</p>
+        </header>
+
+        <ol class="stats">
+          <li class="stat reveal">
+            <span class="stat-num" data-count="200" data-prefix="+">+200</span>
+            <span class="stat-label" data-i18n="results.s1">Vídeos editados</span>
+            <span class="stat-ctx" data-i18n="results.s1ctx">Entre YouTube, Reels e Shorts.</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-num" data-count="2" data-suffix="M+">2M+</span>
+            <span class="stat-label" data-i18n="results.s2">Visualizações geradas</span>
+            <span class="stat-ctx" data-i18n="results.s2ctx">Somando os vídeos editados para clientes.</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-num" data-count="5">5</span>
+            <span class="stat-label" data-i18n="results.s3">Anos editando</span>
+            <span class="stat-ctx" data-i18n="results.s3ctx">Cortando, testando e aprendendo o que segura o público.</span>
+          </li>
+        </ol>
+
+        <div class="proof-grid">
+          <figure class="testimonial reveal">
+            <div class="testimonial-video frame">
+              <iframe src="https://www.youtube.com/embed/-QDbmls_ZfE" title="Depoimento de cliente"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <figcaption class="mono label" data-i18n="results.testimonial">Depoimento de cliente</figcaption>
+          </figure>
+
+          <div class="prints reveal">
+            <div class="prints-head">
+              <p class="mono label" data-i18n="results.prints">Prints de resultados</p>
+              <div class="carousel-controls">
+                <button class="c-btn" id="prevBtn" type="button" data-i18n-attr="aria-label:results.prev" aria-label="Anterior">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                </button>
+                <button class="c-btn" id="nextBtn" type="button" data-i18n-attr="aria-label:results.next" aria-label="Próximo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="carousel-track" id="carouselTrack" tabindex="0" data-i18n-attr="aria-label:results.prints" aria-label="Prints de resultados">
+              <figure class="c-slide wide"><img src="imgs/SALVA PELO GPT (4).png" alt="Print de resultado de cliente" loading="lazy"></figure>
+              <figure class="c-slide"><img src="imgs/11.png" alt="Print de resultado de cliente" loading="lazy"></figure>
+              <figure class="c-slide"><img src="imgs/depoimentos.png" alt="Print de depoimento de cliente" loading="lazy"></figure>
+              <figure class="c-slide"><img src="imgs/resultados.png" alt="Print de métricas de resultado" loading="lazy"></figure>
+              <figure class="c-slide"><img src="imgs/depoimento-2.png" alt="Print de depoimento de cliente" loading="lazy"></figure>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOBRE
+    ============================================== -->
+    <section id="sobre" class="section section-light" aria-labelledby="about-title">
+      <div class="container about-grid">
+
+        <figure class="about-photo frame reveal">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <img class="photo-img" src="imgs/santana-sobre.jpg" width="960" height="1280" loading="lazy"
+            data-i18n-attr="alt:photo.aboutAlt" alt="Santana olhando para a câmera, retrato em estúdio">
+        </figure>
+
+        <div class="about-copy reveal">
+          <span class="section-index mono">03</span>
+          <h2 id="about-title" class="section-title" data-i18n="about.title">Sobre</h2>
+          <p class="about-lead" data-i18n-html="about.lead">Meu nome é Santana. Edito vídeos há 5 anos, e meu trabalho é um só: <strong>fazer a sua mensagem chegar.</strong></p>
+          <p class="about-body" data-i18n="about.body">Antes de cortar, eu entendo o que o vídeo precisa provocar. Depois, cada corte, transição e efeito existe por um motivo: segurar a atenção e levar o público até o fim.</p>
+
+          <ol class="principles">
+            <li>
+              <span class="mono p-num">01</span>
+              <div>
+                <h3 data-i18n="about.pr1">Luz</h3>
+                <p data-i18n="about.pr1d">Clareza. O público entende a ideia sem esforço.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono p-num">02</span>
+              <div>
+                <h3 data-i18n="about.pr2">Foco</h3>
+                <p data-i18n="about.pr2d">Retenção. Nada na tela compete com o que importa.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono p-num">03</span>
+              <div>
+                <h3 data-i18n="about.pr3">Propósito</h3>
+                <p data-i18n="about.pr3d">Resultado. Cada vídeo tem um objetivo e é editado para ele.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+         CONTATO / CONVERSÃO
+    ============================================== -->
+    <section id="contato" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner reveal">
+        <span class="section-index mono">04</span>
+        <h2 id="contact-title" class="contact-title" data-i18n-html="contact.title">Vamos dar<br><span class="hl">direção</span> ao seu conteúdo?</h2>
+        <p class="contact-sub" data-i18n="contact.sub">Me conta sobre o seu canal e o que você quer alcançar. Eu respondo pelo WhatsApp.</p>
+
+        <a href="https://wa.me/5538998707769?text=Gostaria%20de%20fazer%20um%20or%C3%A7amento!" target="_blank"
+          rel="noopener" class="btn btn-primary btn-lg" data-i18n-href="cta.primaryHref">
+          <svg class="icon ico-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.385l-.36-.215-3.732.978.999-3.642-.235-.374A9.818 9.818 0 1112 21.818z" />
+          </svg>
+          <svg class="icon ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,12 2,6" />
+          </svg>
+          <span data-i18n="contact.cta">Pedir orçamento no WhatsApp</span>
+        </a>
+
+        <ul class="contact-alt">
+          <li>
+            <a href="https://instagram.com/santana__editor" target="_blank" rel="noopener">
+              <span class="mono label">Instagram</span>
+              <span>@santana__editor</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:santaneditorcontato@gmail.com" data-i18n-href="contact.altHref">
+              <span class="mono label" data-i18n="contact.altLabel">E-mail</span>
+              <span data-i18n="contact.altText">santanaeditorcontato@gmail.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
 
   <!-- =============================================
-       DEPOIMENTOS / RESULTADOS
-  ============================================== -->
-  <section id="depoimentos" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag" data-i18n="testimonials.tag">Resultados</span>
-        <h2 class="section-title" data-i18n-html="testimonials.title">O QUE<br><span class="text-yellow">DIZEM</span></h2>
-        <div class="title-line"></div>
-      </div>
-
-      <!-- Vídeo depoimento principal -->
-      <div class="depo-video-wrap reveal">
-        <div class="depo-ph">
-          <iframe width="315" height="560" src="https://www.youtube.com/embed/-QDbmls_ZfE?si=Twi6vG4Rf9pEYJco"
-            title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </div>
-
-      <!-- Carrossel de prints / screenshots -->
-      <div class="carousel-wrap reveal">
-        <h3 class="carousel-title" data-i18n-html="testimonials.carouselTitle">Prints de resultados <span class="text-yellow">↓</span></h3>
-        <div class="carousel-track" id="carouselTrack">
-          <div class="c-slide print-sloth">
-            <img src="imgs/SALVA PELO GPT (4).png" alt="Print de resultado — Santana Editor">
-          </div>
-          <div class="c-slide print-slot">
-            <img src="imgs/11.png" alt="result">
-          </div>
-          <div class="c-slide print-slot">
-            <img src="imgs/depoimentos.png" alt="result">
-            <p>Print / Screenshot</p>
-          </div>
-          <div class="c-slide print-slot">
-            <img src="imgs/resultados.png" alt="result">
-            <p>Print / Screenshot</p>
-          </div>
-          <div class="c-slide print-slot">
-            <img src="imgs/depoimento-2.png" alt="result">
-            <p>Print / Screenshot</p>
-          </div>
-        </div>
-        <div class="carousel-controls">
-          <button class="c-btn" id="prevBtn" data-i18n-attr="aria-label:testimonials.prev" aria-label="Anterior">←</button>
-          <button class="c-btn" id="nextBtn" data-i18n-attr="aria-label:testimonials.next" aria-label="Próximo">→</button>
-        </div>
-      </div>
-  </section>
-
-  <!-- =============================================
-       CONTATO
-  ============================================== -->
-  <section id="contato" class="section-contact">
-    <div class="container">
-      <div class="contact-inner reveal">
-        <span class="section-tag tag-dark" data-i18n="contact.tag">Vamos trabalhar juntos</span>
-        <h2 class="contact-title" data-i18n-html="contact.title">VAMOS CRIAR<br>ALGO INCRÍVEL?</h2>
-        <p class="contact-sub" data-i18n="contact.sub">Edição com foco — do roteiro ao corte final.</p>
-        <div class="contact-actions">
-
-          <a href="https://wa.me/5538998707769?text=Gostaria%20de%20fazer%20um%20or%C3%A7amento!" target="_blank"
-            rel="noopener" class="btn-dark">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-              <path
-                d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.385l-.36-.215-3.732.978.999-3.642-.235-.374A9.818 9.818 0 1112 21.818z" />
-            </svg>
-            WhatsApp
-          </a>
-
-          <a href="https://instagram.com/santana__editor" target="_blank" rel="noopener" class="btn-dark">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
-            @santana__editor
-          </a>
-
-          <a href="mailto:santaneditorcontato@gmail.com" class="btn-dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              <polyline points="22,6 12,12 2,6" />
-            </svg>
-            santanaeditorcontato@gmail.com
-          </a>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================================
-       FOOTER
+       RODAPÉ
   ============================================== -->
   <footer id="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-logo">SANTANA <span class="text-yellow">EDITOR</span></span>
-        <span class="footer-slogan" data-i18n="footer.slogan">Edição com Foco</span>
-        <span class="footer-copy" data-i18n="footer.copy">© 2025 Santana Editor. Todos os direitos reservados.</span>
-      </div>
+    <div class="container footer-inner">
+      <span class="footer-logo">SANTANA<span class="logo-dot">.</span></span>
+      <span class="footer-roles mono" data-i18n="footer.roles">Direção criativa · Edição de vídeo · Estratégia de conteúdo</span>
+      <span class="footer-copy" data-i18n="footer.copy">© 2026 SANTANA. Todos os direitos reservados.</span>
     </div>
   </footer>
 
   <script src="script.js"></script>
-  <!-- Instagram Embed Script -->
   <script async defer src="https://www.instagram.com/embed.js"></script>
-
 </body>
 
 </html>
