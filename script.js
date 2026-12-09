@@ -63,7 +63,7 @@ const I18N = {
     'contact.cta': 'Pedir orçamento no WhatsApp',
     'contact.altLabel': 'E-mail',
     'contact.altText': 'santanaeditorcontato@gmail.com',
-    'contact.altHref': 'mailto:santaneditorcontato@gmail.com',
+    'contact.altHref': 'mailto:santanaeditorcontato@gmail.com',
     'footer.roles': 'Direção criativa · Edição de vídeo · Estratégia de conteúdo',
     'footer.copy': '© 2026 SANTANA. Todos os direitos reservados.'
   },
@@ -80,7 +80,7 @@ const I18N = {
     'hero.eyebrow': 'Creative direction · Video editing · Content strategy',
     'hero.title': 'Your content<br>already has the message.<br><span class="hl">I make it land.</span>',
     'hero.sub': 'Editing for YouTube, Reels and Shorts built for retention: every cut has a reason to exist.',
-    'cta.primaryHref': 'mailto:santaneditorcontato@gmail.com?subject=Quote%20request',
+    'cta.primaryHref': 'mailto:santanaeditorcontato@gmail.com?subject=Quote%20request',
     'cta.secondaryHref': 'https://wa.me/5538998707769?text=Hi!%20I%27d%20like%20to%20get%20a%20quote.',
     'hero.cta': 'Get a quote by email',
     'hero.secondary': 'Or message me on WhatsApp',
